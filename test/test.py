@@ -40,7 +40,7 @@ async def measure_pwm(dut, duty):
 @cocotb.test()
 async def test_pwm_generator(dut):
 
-    clock = Clock(dut.clk, 10, unit="us")
+    clock = Clock(dut.clk, 100, unit="us")
     cocotb.start_soon(clock.start())
 
     await reset_dut(dut)
