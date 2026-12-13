@@ -5,59 +5,59 @@
 This project implements an 8-bit configurable Pulse Width
 Modulation (PWM) generator using Verilog HDL.
 
-The design generates a PWM waveform with a programmable
-duty cycle controlled through an 8-bit input bus.
+The duty cycle is controlled through an 8-bit input bus.
 
 ## Features
 
-- 8-bit duty-cycle control.
+- 8-bit programmable duty cycle.
 - 256 clock-cycle PWM period.
-- 8-bit binary counter.
 - Synchronous active-low reset.
 - Single PWM output.
 - Synthesizable Verilog RTL.
 
-## Working Principle
+## How it works
 
-An 8-bit counter continuously increments on every
-rising edge of the input clock.
+The design consists of an 8-bit binary counter and a
+digital comparator.
 
-The counter value is compared with the duty-cycle
-input.
+The counter increments on every rising edge of the clock.
 
-If the counter is less than the duty-cycle input,
-the PWM output is HIGH.
+The comparator continuously compares the counter value
+with the 8-bit duty-cycle input.
 
-Otherwise, the PWM output is LOW.
+When the counter is less than the duty-cycle input,
+the PWM output becomes HIGH.
 
-## PWM Frequency
+Otherwise, the PWM output becomes LOW.
+
+The counter automatically rolls over after 255,
+producing a continuous PWM waveform.
+
+The PWM frequency is:
 
 f_PWM = f_CLK / 256
 
-## Pin Configuration
-
-| Pin | Function |
-|---|---|
-| ui_in[7:0] | Duty-cycle input |
-| uo_out[0] | PWM output |
-| clk | Clock |
-| rst_n | Active-low synchronous reset |<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
-## How it works
-
-Explain how your project works
-
 ## How to test
 
-Explain how to use your project
+The design is verified using Cocotb and Icarus Verilog.
+
+The testbench checks the following duty-cycle values:
+
+| Input | Expected HIGH cycles |
+|---:|---:|
+| 0 | 0 |
+| 1 | 1 |
+| 32 | 32 |
+| 64 | 64 |
+| 128 | 128 |
+| 192 | 192 |
+| 255 | 255 |
+
+Each test measures one complete PWM period of 256
+clock cycles.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+No external hardware is required for RTL simulation.
+
+The PWM output is available at uo_out[0].
